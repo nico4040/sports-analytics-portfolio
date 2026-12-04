@@ -1,38 +1,21 @@
 # NFL touchdown probability model
 
-[Back to portfolio](../README.md) · [Notebook](../notebooks/nfl_touchdown_model.ipynb)
+[Back to portfolio](../README.md) · [View the notebook and saved results](../notebooks/nfl_touchdown_model.ipynb)
 
-## Question
+Can a player’s recent workload predict a touchdown better than the historical scoring rate for his position? I used nflverse data from 2016–2025 to estimate the probability that a quarterback, running back, wide receiver, or tight end scores at least one rushing or receiving touchdown in a regular-season game where he plays an offensive snap.
 
-How likely is an NFL player to score at least one rushing or receiving touchdown in an upcoming game, conditional on taking an offensive snap?
+## What I tested
 
-## Data and approach
+I built features from earlier appearances, including targets, receiving yards, and offensive snap share. For each test season from 2021 through 2025, I used earlier seasons to fit models and select a forecast on validation data. I evaluated those forecasts against a position-only baseline and examined calibration, feature importance, and performance for rookies and veterans.
 
-The notebook uses nflverse data through `nflreadpy`, combining schedules, rosters, offensive snap counts, player statistics, and play-by-play. Starting from snap counts keeps offensive participants with zero carries and targets in the historical sample.
+## Results
 
-Features summarize earlier player workload, red-zone opportunities, team production, and position. Input statistics are frozen at the start of the selected NFL week. Logistic regression and histogram gradient boosting model joint rushing/receiving touchdown outcomes; temperature calibration adjusts the resulting probabilities.
+Across 33,214 test player-games, the annually selected model scored **0.12144** on Brier score, compared with **0.13537** for the position baseline. Lower scores mean more accurate probabilities. The selected approach improved on the baseline in all five seasons. Receiving yards over the previous 12 appearances were the most influential input in the notebook’s permutation check.
 
-For a 2026 slate, the documented chronological comparison fits on 2020–2022, calibrates on 2023, selects on 2024, and evaluates on 2025. Because 2025 was inspected during earlier development, it is a temporal test rather than a fresh untouched holdout. Additional recent-usage and injury-context candidates have explicit checks before replacing the baseline.
+The notebook also tests neural-network width and early stopping. Those follow-up experiments reuse previously inspected seasons. The final section illustrates how to compare pregame probabilities with American odds. Its saved prices are a historical example.
 
-## Outputs and evaluation
+## Run the analysis
 
-- Player probabilities, selected model labels, and availability or role flags.
-- Brier score, log loss, AUC, and calibration summaries, including a position-only benchmark.
-- Saved pregame predictions and later outcome grading, counting the earliest forecast per player-game and model family.
-- Optional timestamped odds comparisons with caching and quota limits.
+Open the notebook in Colab to view the saved figures and tables. To rerun the historical analysis, run sections 1–8 in order. Set `USE_GOOGLE_DRIVE=False` for temporary storage. The first run downloads ten seasons of data.
 
-These outputs support reviewing probabilities and identifying where more information is needed. The optional market comparison is not a historical profitability test.
-
-## Limitations
-
-The target excludes passing, return, defensive, and fumble-recovery touchdowns. Active-roster membership does not confirm game-day participation. Historical injury coverage and publication timestamps are incomplete. Weather, offensive-line quality, routes, and coaching decisions are not fully captured. Recent prospective results are needed to judge reliability.
-
-## Run
-
-1. Download the notebook and open it in Google Colab.
-2. Run the dependency-installation cell and review Settings. `SUNDAY_ONLY=False` allows non-Sunday slates; a blank date selects the next unstarted game day.
-3. Keep Drive enabled to preserve caches and predictions; authorize your own Drive when prompted.
-4. Run all cells. The initial historical download can take time.
-5. Read the evaluation before interpreting rankings. To use optional odds, add your own `ODDS_API_KEY` through Colab Secrets and explicitly enable `FETCH_ODDS`.
-
-Portfolio preparation checked Python syntax and removed saved outputs. It did not rerun external-data training or establish new performance results.
+For the optional section 9 demo, choose an upcoming regular-season game date in the season after the research sample and supply your own `ODDS_API_KEY` in Colab Secrets. The saved demo uses November 30, 2026.
