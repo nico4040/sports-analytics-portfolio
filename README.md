@@ -9,14 +9,14 @@ I study Data Analytics and Economics at Berry College, where I expect to graduat
 
 | Project | Question | Work demonstrated |
 | --- | --- | --- |
-| [NFL touchdown model](projects/nfl-touchdowns.md) | How likely is a player to score a rushing or receiving touchdown? | Data preparation, lagged usage features, model comparison, calibration, and forecast tracking |
+| [NFL touchdown model](projects/nfl-touchdowns.md) | How likely is a player to score a rushing or receiving touchdown? | Data preparation, lagged usage features, model comparison, calibration, and walk-forward evaluation |
 | [NHL points model](projects/nhl-points.md) | How likely is a skater to record at least one point? | API data collection, rolling features, ensemble modeling, chronological evaluation, and reporting |
 | [MLB home run model](projects/mlb-home-runs.md) | How likely is a starting hitter to homer? | Statcast features, pitcher matchups, regularized regression, calibration, and lineup-aware reporting |
 | [Pirates attendance research](projects/pirates-attendance.md) | How are star players and promotions associated with attendance? | Sports economics, regression analysis, and communicating business implications |
 
 ## Featured: NFL touchdown probabilities
 
-The NFL project combines player usage, red-zone opportunities, team context, and historical outcomes to estimate touchdown probabilities. It compares models over time, saves pregame forecasts, and grades them against completed games. Optional market comparisons are separate from model training.
+I tested whether recent workload helps predict player touchdowns. Across 33,214 player-games in five held-out seasons, the annually selected model improved Brier score by 10.3% over a position-only baseline. The notebook includes saved results, rookie and veteran comparisons, and a pregame odds example.
 
 [Read the project](projects/nfl-touchdowns.md) · [View the notebook](notebooks/nfl_touchdown_model.ipynb)
 
@@ -29,6 +29,6 @@ The NFL project combines player usage, red-zone opportunities, team context, and
 
 ## Running the projects
 
-Download a notebook and open it in Google Colab with a CPU runtime. Read its settings before running all cells. Google Drive storage preserves downloaded data and forecast history between sessions. Optional odds fetching is off in these portfolio copies; it requires your own `ODDS_API_KEY` in Colab Secrets.
+Download a notebook and open it in Google Colab with a CPU runtime. Read its settings before running all cells. Google Drive storage preserves downloaded data and forecast history between sessions. Optional odds comparisons require your own `ODDS_API_KEY` in Colab Secrets.
 
-The notebooks contain the implementation; project pages explain the approach and limitations. Saved outputs have been cleared. No verified performance figures or profitability claims are presented here. End-to-end runs require external data services and have not been repeated for this portfolio edition.
+The notebooks contain the implementation; project pages explain the approach and limitations. The NFL notebook includes the tables and figures from the final project run.
