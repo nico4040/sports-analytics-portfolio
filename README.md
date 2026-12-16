@@ -18,7 +18,9 @@ I graduated from Berry College in December 2026 with a B.S. with Honors and a do
 
 I tested whether recent workload helps predict player touchdowns. Across 33,214 player-games in five held-out seasons, the annually selected model improved Brier score by 10.3% over a position-only baseline. The notebook includes saved results, rookie and veteran comparisons, and a pregame odds example.
 
-[Read the project](projects/nfl-touchdowns.md) · [View the notebook](notebooks/nfl_touchdown_model.ipynb)
+[Explore the Power BI dashboard](power-bi/NFL_Touchdowns/) · [Read the project](projects/nfl-touchdowns.md) · [View the notebook](notebooks/nfl_touchdown_model.ipynb)
+
+![NFL touchdown forecast results](power-bi/NFL_Touchdowns/results.svg)
 
 ## Background
 

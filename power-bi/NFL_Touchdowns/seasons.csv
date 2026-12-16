@@ -1,0 +1,6 @@
+Season,Selected model,Games,BaseBrier,ModelBrier,BaseLoss,ModelLoss
+2021,Random forest,6688,0.13792,0.12549,0.446,0.40238
+2022,Logistic + ability history,6609,0.13218,0.12022,0.43262,0.39048
+2023,Boosted trees,6677,0.13123,0.11635,0.43016,0.37855
+2024,Logistic + ability history,6626,0.13762,0.1225,0.44482,0.39262
+2025,Random forest,6614,0.1379,0.12265,0.44661,0.39403
