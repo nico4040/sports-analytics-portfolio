@@ -1,7 +1,7 @@
 # Nicholas Koch
 ### Sports analytics · Predictive modeling · Sports economics
 
-I study Data Analytics and Economics at Berry College, where I expect to graduate in December 2026. My work focuses on player performance, probability modeling, and the business of sports. I use Python and R to turn sports data into analyses that can inform decisions.
+I graduated from Berry College in December 2026 with a B.S. with Honors and a double major in Data Analytics and Economics. I use Python, R, and Power BI to study player performance and fan demand. I’m looking for opportunities in sports analytics, data science, and business intelligence.
 
 [LinkedIn](https://www.linkedin.com/in/nicholas-koch-3a70501bb/) · [Published research](https://doi.org/10.1177/15586235261499115)
 
@@ -22,9 +22,9 @@ I tested whether recent workload helps predict player touchdowns. Across 33,214 
 
 ## Background
 
-- **Berry College:** B.S. with Honors, Data Analytics & Economics; expected December 2026.
-- **Research:** Sports economics research with Professor E. Frank Stephenson and an honors thesis on NIL and MLB draft outcomes.
-- **Leadership:** Game Operations Supervisor for Berry Athletics and member of the men's tennis team.
+- **Honors thesis:** I defended *Three Essays on Baseball Economics*, covering MLB draft and signing decisions, Pittsburgh Pirates attendance, and Pride Nights across MLB.
+- **Publication:** I coauthored a study of Pirates attendance with E. Frank Stephenson in the *International Journal of Sport Finance*.
+- **Leadership:** I supervised game operations for Berry Athletics and played on the men’s tennis team.
 - **Tools:** Python, R, Power BI, and Microsoft Excel.
 
 ## Running the projects
